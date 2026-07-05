@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>school</title>
+    <link rel="stylesheet" href="portal.css" />
+  </head>
+  <body>
+    <div class="mx-root">
+      <canvas id="rain"></canvas>
+      <!-- <div class="scan-line"></div> -->
+
+      <div class="mx-content">
+        <div class="mx-logo">What a Portal</div>
+        
+
+        <div class="pill-choice">
+          <button
+            class="pill-btn pill-red active"
+            id="btnReg"
+            onclick="switchPanel('register')"
+          >
+            ◄ Register
+          </button>
+          <span class="pill-or">OR</span>
+          <button
+            class="pill-btn pill-blue active"
+            id="btnLogin"
+            onclick="switchPanel('login')"
+          >
+            Sign In ►
+          </button>
+        </div>
+
+        <div class="mx-panel">
+          <!-- REGISTER PANEL -->
+          <div class="mx-section active" id="panelRegister">
+            <div class="panel-title">SEN 304 TEST</div>
+
+            <div class="mx-row">
+              <div class="mx-form-group">
+                <label class="mx-label">Surname *</label>
+                <input
+                  class="mx-input"
+                  id="rSurname"
+                  type="text"
+                  placeholder="Smith"
+                  autocomplete="off"
+                />
+                <div class="err-msg" id="errSurname">Required</div>
+              </div>
+              <div class="mx-form-group">
+                <label class="mx-label">Other Names *</label>
+                <input
+                  class="mx-input"
+                  id="rOtherName"
+                  type="text"
+                  placeholder="Thomas A."
+                  autocomplete="off"
+                />
+                <div class="err-msg" id="errOtherName">Required</div>
+              </div>
+            </div>
+
+            <div class="mx-row">
+              <div class="mx-form-group">
+                <label class="mx-label">Reg. Number *</label>
+                <input
+                  class="mx-input"
+                  id="rRegNum"
+                  type="text"
+                  placeholder="MTX-2024-001"
+                  autocomplete="off"
+                />
+                <div class="err-msg" id="errRegNum">Required</div>
+              </div>
+              <div class="mx-form-group">
+                <label class="mx-label">Date of Birth *</label>
+                <input class="mx-input" id="rDob" type="date" />
+                <div class="err-msg" id="errDob">Required</div>
+              </div>
+            </div>
+
+            <div class="mx-row">
+              <div class="mx-form-group">
+                <label class="mx-label">Phone Number *</label>
+                <input
+                  class="mx-input"
+                  id="rPhone"
+                  type="tel"
+                  placeholder="+234 800 000 0000"
+                />
+                <div class="err-msg" id="errPhone">Required</div>
+              </div>
+              <div class="mx-form-group">
+                <label class="mx-label">Email Address *</label>
+                <input
+                  class="mx-input"
+                  id="rEmail"
+                  type="email"
+                  placeholder="neo@matrix.net"
+                />
+                <div class="err-msg" id="errEmail">Required / Invalid</div>
+              </div>
+            </div>
+
+            <div class="mx-row">
+              <div class="mx-form-group">
+                <label class="mx-label">Sex / Gender *</label>
+                <div class="mx-select-wrap">
+                  <select class="mx-select" id="rGender">
+                    <option value="">-- select --</option>
+                    <option value="M">Male</option>
+                    <option value="F">Female</option>
+                    <option value="O">Other</option>
+                  </select>
+                </div>
+                <div class="err-msg" id="errGender">Required</div>
+              </div>
+              <div class="mx-form-group">
+                <label class="mx-label">Nationality *</label>
+                <input
+                  class="mx-input"
+                  id="rNationality"
+                  type="text"
+                  placeholder="Nigerian"
+                />
+                <div class="err-msg" id="errNationality">Required</div>
+              </div>
+            </div>
+
+            <div class="mx-row">
+              <div class="mx-form-group">
+                <label class="mx-label">State of Origin *</label>
+                <div class="mx-select-wrap">
+                  <select class="mx-select" id="rState">
+                    <option value="">--select state--</option>
+                  </select>
+                </div>
+                <div class="err-msg" id="errState">Required</div>
+              </div>
+              <div class="mx-form-group">
+                <label class="mx-label">Local Government Area *</label>
+                <div class="mx-select-wrap">
+                  <select class="mx-select" id="rLga" disabled>
+                    <option value="">-- select LGA --</option>
+                  </select>
+                </div>
+                <div class="err-msg" id="errLga">Required</div>
+              </div>
+            </div>
+
+            <div class="mx-form-group">
+              <label class="mx-label">Passport Photo * (max 500KB)</label>
+              <div class="passport-zone" id="passportZone">
+                <input
+                  type="file"
+                  id="rPassport"
+                  accept="image/*"
+                  onchange="handlePassport(this)"
+                />
+                <img
+                  class="passport-preview"
+                  id="passPreview"
+                  src=""
+                  alt="passport preview"
+                />
+                <div class="passport-icon" id="passIcon">⬡</div>
+                <div class="passport-hint" id="passHint">
+                  CLICK TO UPLOAD PASSPORT
+                </div>
+                <div class="passport-size-err" id="passErr">
+                  ⚠ File exceeds 500KB limit
+                </div>
+              </div>
+              <div class="err-msg" id="errPassport">
+                Passport photo required
+              </div>
+            </div>
+
+            <div class="mx-success" id="regSuccess">
+              <div class="success-icon">✓</div>
+              <div class="success-msg">Identity Registered</div>
+              <div class="pass-note" style="margin-top: 8px">
+                Welcome to the real world, Neo.
+              </div>
+            </div>
+
+            <button class="mx-submit" onclick="submitRegister()">
+              [ Enter ]
+            </button>
+          </div>
+
+          <!-- LOGIN PANEL -->
+          <div class="mx-section" id="panelLogin">
+            <div class="panel-title">// SEN 304//</div>
+
+            <div class="mx-form-group">
+              <label class="mx-label">Username *</label>
+              <input
+                class="mx-input"
+                id="lUser"
+                type="text"
+                placeholder="neo_the_one"
+                autocomplete="off"
+              />
+              <div class="err-msg" id="errLUser">Required</div>
+            </div>
+
+            <div class="mx-form-group">
+              <label class="mx-label">Password *</label>
+              <input
+                class="mx-input"
+                id="lPass"
+                type="password"
+                placeholder="••••••••"
+                oninput="checkStrength(this.value)"
+              />
+              <div class="pass-strength">
+                <div class="strength-bar" id="s1"></div>
+                <div class="strength-bar" id="s2"></div>
+                <div class="strength-bar" id="s3"></div>
+                <div class="strength-bar" id="s4"></div>
+              </div>
+              <div class="pass-note">
+                Min 8 chars · 1 uppercase · 1 special character
+              </div>
+              <div class="err-msg" id="errLPass">
+                Min 8 chars, 1 uppercase, 1 special char
+              </div>
+            </div>
+
+            <div class="mx-success" id="loginSuccess">
+              <div class="success-icon">✓</div>
+              <div class="success-msg">Access Granted</div>
+              <div class="pass-note" style="margin-top: 8px">
+                Follow the white rabbit...
+              </div>
+            </div>
+
+            <button class="mx-submit login-submit" onclick="submitLogin()">
+              [ Jack In ]
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="portal.js"></script>
+  </body>
+</html>
